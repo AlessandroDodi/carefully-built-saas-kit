@@ -54,6 +54,7 @@ Import from the root for shared UI primitives, or from a subpath for a product a
 | `@carefully-built/saas-kit/custom-fields` | Custom field definitions and inputs |
 | `@carefully-built/saas-kit/files` | Document cards, grids, uploads, and file filtering |
 | `@carefully-built/saas-kit/forms` | Schema/custom forms and user picker fields |
+| `@carefully-built/saas-kit/google-calendar` | Google Calendar events client; Next.js route handlers in `/google-calendar/routes` |
 | `@carefully-built/saas-kit/import-export` | CSV import/export helpers and sheets |
 | `@carefully-built/saas-kit/kanban` | Kanban board and pipeline helpers |
 | `@carefully-built/saas-kit/legal-ui` | Legal document renderer and default legal text |
