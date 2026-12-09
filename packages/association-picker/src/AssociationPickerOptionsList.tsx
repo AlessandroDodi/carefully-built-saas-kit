@@ -8,7 +8,7 @@ import type { RefObject } from 'react';
 
 import { Chip } from '@carefully-built/ui';
 import { Button } from '@carefully-built/ui';
-import { cn } from '@carefully-built/ui';
+import { cn } from '@carefully-built/ui/utils';
 
 interface AssociationPickerOptionsListProps {
   readonly emptyMessage: string;

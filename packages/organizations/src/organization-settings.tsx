@@ -2,7 +2,7 @@
 
 import { type ReactElement, useState } from "react";
 
-import { cn } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 import { InviteMemberDialog } from "./invite-member-dialog";
 import { OrganizationMembersPanel } from "./organization-members-panel";

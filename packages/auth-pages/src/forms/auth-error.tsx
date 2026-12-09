@@ -1,4 +1,4 @@
-import { cn } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 interface AuthErrorProps {
   readonly error?: string;

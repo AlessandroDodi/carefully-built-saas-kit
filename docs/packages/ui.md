@@ -13,6 +13,7 @@ For local development in an app inside the same parent workspace, use the packed
 ## Import Paths
 
 - `@carefully-built/ui`
+- `@carefully-built/ui/utils`
 
 ## Component Usage
 
@@ -69,6 +70,7 @@ Components in this package:
 - `FilterDropdown`: import from `@carefully-built/ui`.
 - `HelpInfoButton`: import from `@carefully-built/ui`.
 - `KeyboardKeycap`: import from `@carefully-built/ui`.
+- `KitLocaleProvider`: import from `@carefully-built/ui`.
 - `Label`: import from `@carefully-built/ui`.
 - `MobileSheetLayout`: import from `@carefully-built/ui`.
 - `MobileView`: import from `@carefully-built/ui`.
@@ -118,6 +120,7 @@ Components in this package:
 - `TooltipProvider`: import from `@carefully-built/ui`.
 - `TooltipTrigger`: import from `@carefully-built/ui`.
 - `TruncatedContent`: import from `@carefully-built/ui`.
+- `UnsavedChangesDialog`: import from `@carefully-built/ui`.
 - `UserPicker`: import from `@carefully-built/ui`.
 
 ## Hook Usage
@@ -136,9 +139,13 @@ Hooks in this package:
 - `useDesktopConfirmShortcut`: keep app-specific data fetching and mutations in the consuming app.
 - `useDesktopShortcutModifierLabel`: keep app-specific data fetching and mutations in the consuming app.
 - `useIsMobile`: keep app-specific data fetching and mutations in the consuming app.
+- `useKitLocale`: keep app-specific data fetching and mutations in the consuming app.
+- `useKitTexts`: keep app-specific data fetching and mutations in the consuming app.
 - `useMediaQuery`: keep app-specific data fetching and mutations in the consuming app.
 - `useTableSorting`: keep app-specific data fetching and mutations in the consuming app.
 - `useTableSorting`: keep app-specific data fetching and mutations in the consuming app.
+- `useUnsavedCloseGuard`: keep app-specific data fetching and mutations in the consuming app.
+- `useUnsavedRouteExitGuard`: keep app-specific data fetching and mutations in the consuming app.
 
 ## Helper Usage
 
@@ -149,6 +156,8 @@ import { AUTO_SEARCHABLE_SELECT_THRESHOLD } from '@carefully-built/ui';
 Helpers in this package:
 
 - `AUTO_SEARCHABLE_SELECT_THRESHOLD`
+- `buildAllFilterOptionLabel`
+- `buildAllFilterOptionLabel`
 - `buildSearchText`
 - `buildUserInitials`
 - `buttonVariants`
@@ -158,7 +167,10 @@ Helpers in this package:
 - `cn`
 - `createErrorReference`
 - `createErrorReference`
+- `DEFAULT_UNSAVED_CHANGES_DIALOG_COPY`
+- `defineKitTexts`
 - `ErrorCode`
+- `errorPageTexts`
 - `filterAndRankBySearch`
 - `FilterDropdown`
 - `filterSelectableUsers`
@@ -177,30 +189,44 @@ Helpers in this package:
 - `getTruncatedContentAlignmentClass`
 - `isAllowedConfirmShortcutEvent`
 - `isSearchableSelectPointerInside`
+- `isUnsavedChangesGuardDirty`
 - `rankBySearch`
 - `resolveErrorPageContent`
 - `resolveErrorPageContent`
+- `resolveKitTexts`
+- `resolveOverlayCloseLabel`
+- `resolveResponsiveSheetLabels`
 - `resolveSearchableSelectDropdownPosition`
+- `resolveTableToolbarLabels`
+- `resolveUnsavedChangesDialogCopy`
+- `responsiveSheetTexts`
 - `SaasErrorPage`
 - `SaasNotFoundPage`
 - `scoreFuzzyMatch`
+- `shouldConfirmUnsavedChangesClose`
 - `shouldRenderTooltipTrigger`
 - `SmartTable`
 - `SmartTableActions`
 - `TableToolbar`
+- `tableToolbarControlTexts`
 - `tabsListVariants`
 - `toggleUserSelection`
 - `TruncatedContent`
+- `unsavedChangesDialogTexts`
 
 ## Types And Schemas
 
 - `ActionHandlers`
+- `ActionLabels`
 - `ActionType`
 - `ChipSize`
 - `CollectionEmptyState`
 - `Column`
 - `ColumnAlign`
+- `ConfirmCloseWhenDirty`
 - `CustomTableToolbarFilter`
+- `DateDisplayFormatOptions`
+- `DateDisplayLabels`
 - `DateDisplayValue`
 - `DisplayDateProps`
 - `DropdownMenuCheckboxItem`
@@ -221,6 +247,10 @@ Helpers in this package:
 - `InitialEmptyState`
 - `InitialEmptyStateProps`
 - `Input`
+- `KitLocale`
+- `KitLocaleProviderProps`
+- `KitTextOverrides`
+- `KitTexts`
 - `NoResultsState`
 - `NoResultsState`
 - `NoResultsStateProps`
@@ -233,6 +263,8 @@ Helpers in this package:
 - `ResolveCollectionEmptyStateOptions`
 - `ResolveErrorPageContentOptions`
 - `ResponsiveSheetClassNames`
+- `ResponsiveSheetLabels`
+- `ResponsiveSheetLabelsInput`
 - `ResponsiveSheetProps`
 - `SaasErrorPageClassNames`
 - `SaasErrorPageProps`
@@ -252,10 +284,20 @@ Helpers in this package:
 - `SortDirection`
 - `SortState`
 - `SortValue`
+- `TableToolbarControlTexts`
+- `TableToolbarLabels`
+- `TableToolbarLabelsInput`
 - `TableToolbarProps`
+- `UnsavedChangesDialogCopy`
+- `UnsavedChangesDialogProps`
+- `UnsavedChangesGuard`
+- `UnsavedCloseGuardController`
+- `UnsavedRouteExitGuard`
 - `UserPickerCopy`
 - `UserPickerOption`
 - `UserPickerProps`
+- `UseUnsavedCloseGuardOptions`
+- `UseUnsavedRouteExitGuardOptions`
 
 
 ## API Catalog
@@ -306,6 +348,7 @@ Helpers in this package:
 | `FilterDropdown` | Component | `packages/ui/src/table-toolbar/table-toolbar.tsx` |
 | `HelpInfoButton` | Component | `packages/ui/src/primitives/help-info-button.tsx` |
 | `KeyboardKeycap` | Component | `packages/ui/src/primitives/keyboard-shortcut-hint.tsx` |
+| `KitLocaleProvider` | Component | `packages/ui/src/locale/kit-locale.tsx` |
 | `Label` | Component | `packages/ui/src/primitives/label.tsx` |
 | `MobileSheetLayout` | Component | `packages/ui/src/overlays/responsive-sheet.layouts.tsx` |
 | `MobileView` | Component | `packages/ui/src/smart-table/MobileView.tsx` |
@@ -355,8 +398,11 @@ Helpers in this package:
 | `TooltipProvider` | Component | `packages/ui/src/primitives/tooltip.tsx` |
 | `TooltipTrigger` | Component | `packages/ui/src/primitives/tooltip.tsx` |
 | `TruncatedContent` | Component | `packages/ui/src/smart-table/TruncatedContent.tsx` |
+| `UnsavedChangesDialog` | Component | `packages/ui/src/overlays/unsaved-changes-dialog.tsx` |
 | `UserPicker` | Component | `packages/ui/src/primitives/user-picker.tsx` |
 | `AUTO_SEARCHABLE_SELECT_THRESHOLD` | Helper | `packages/ui/src/search/searchable-select.tsx` |
+| `buildAllFilterOptionLabel` | Helper | `packages/ui/src/table-toolbar/index.ts` |
+| `buildAllFilterOptionLabel` | Helper | `packages/ui/src/table-toolbar/table-toolbar.labels.ts` |
 | `buildSearchText` | Helper | `packages/ui/src/utils/search.ts` |
 | `buildUserInitials` | Helper | `packages/ui/src/primitives/user-picker-utils.ts` |
 | `buttonVariants` | Helper | `packages/ui/src/primitives/button.tsx` |
@@ -366,7 +412,10 @@ Helpers in this package:
 | `cn` | Helper | `packages/ui/src/utils/cn.ts` |
 | `createErrorReference` | Helper | `packages/ui/src/error-page/index.ts` |
 | `createErrorReference` | Helper | `packages/ui/src/error-page/posthog-error-capture.ts` |
+| `DEFAULT_UNSAVED_CHANGES_DIALOG_COPY` | Helper | `packages/ui/src/overlays/unsaved-changes.ts` |
+| `defineKitTexts` | Helper | `packages/ui/src/locale/kit-texts-core.ts` |
 | `ErrorCode` | Helper | `packages/ui/src/error-page/index.ts` |
+| `errorPageTexts` | Helper | `packages/ui/src/error-page/error-page-content.ts` |
 | `filterAndRankBySearch` | Helper | `packages/ui/src/utils/search.ts` |
 | `FilterDropdown` | Helper | `packages/ui/src/table-toolbar/index.ts` |
 | `filterSelectableUsers` | Helper | `packages/ui/src/primitives/user-picker-utils.ts` |
@@ -385,33 +434,51 @@ Helpers in this package:
 | `getTruncatedContentAlignmentClass` | Helper | `packages/ui/src/smart-table/truncated-content.utils.ts` |
 | `isAllowedConfirmShortcutEvent` | Helper | `packages/ui/src/overlays/responsive-sheet.shortcuts.ts` |
 | `isSearchableSelectPointerInside` | Helper | `packages/ui/src/search/searchable-select.tsx` |
+| `isUnsavedChangesGuardDirty` | Helper | `packages/ui/src/overlays/unsaved-changes.ts` |
 | `rankBySearch` | Helper | `packages/ui/src/utils/search.ts` |
 | `resolveErrorPageContent` | Helper | `packages/ui/src/error-page/error-page-content.ts` |
 | `resolveErrorPageContent` | Helper | `packages/ui/src/error-page/index.ts` |
+| `resolveKitTexts` | Helper | `packages/ui/src/locale/kit-texts-core.ts` |
+| `resolveOverlayCloseLabel` | Helper | `packages/ui/src/overlays/responsive-sheet.labels.ts` |
+| `resolveResponsiveSheetLabels` | Helper | `packages/ui/src/overlays/responsive-sheet.labels.ts` |
 | `resolveSearchableSelectDropdownPosition` | Helper | `packages/ui/src/search/searchable-select-position.ts` |
+| `resolveTableToolbarLabels` | Helper | `packages/ui/src/table-toolbar/table-toolbar.labels.ts` |
+| `resolveUnsavedChangesDialogCopy` | Helper | `packages/ui/src/overlays/unsaved-changes.ts` |
+| `responsiveSheetTexts` | Helper | `packages/ui/src/overlays/responsive-sheet.labels.ts` |
 | `SaasErrorPage` | Helper | `packages/ui/src/error-page/index.ts` |
 | `SaasNotFoundPage` | Helper | `packages/ui/src/error-page/index.ts` |
 | `scoreFuzzyMatch` | Helper | `packages/ui/src/utils/search.ts` |
+| `shouldConfirmUnsavedChangesClose` | Helper | `packages/ui/src/overlays/unsaved-changes.ts` |
 | `shouldRenderTooltipTrigger` | Helper | `packages/ui/src/smart-table/truncated-content.utils.ts` |
 | `SmartTable` | Helper | `packages/ui/src/smart-table/index.ts` |
 | `SmartTableActions` | Helper | `packages/ui/src/smart-table/index.ts` |
 | `TableToolbar` | Helper | `packages/ui/src/table-toolbar/index.ts` |
+| `tableToolbarControlTexts` | Helper | `packages/ui/src/table-toolbar/table-toolbar.labels.ts` |
 | `tabsListVariants` | Helper | `packages/ui/src/primitives/tabs.tsx` |
 | `toggleUserSelection` | Helper | `packages/ui/src/primitives/user-picker-utils.ts` |
 | `TruncatedContent` | Helper | `packages/ui/src/smart-table/index.ts` |
+| `unsavedChangesDialogTexts` | Helper | `packages/ui/src/overlays/unsaved-changes.ts` |
 | `useDesktopConfirmShortcut` | Hook | `packages/ui/src/overlays/responsive-sheet.shortcuts.ts` |
 | `useDesktopShortcutModifierLabel` | Hook | `packages/ui/src/overlays/responsive-sheet.shortcuts.ts` |
 | `useIsMobile` | Hook | `packages/ui/src/utils/use-media-query.ts` |
+| `useKitLocale` | Hook | `packages/ui/src/locale/kit-locale.tsx` |
+| `useKitTexts` | Hook | `packages/ui/src/locale/kit-texts.ts` |
 | `useMediaQuery` | Hook | `packages/ui/src/utils/use-media-query.ts` |
 | `useTableSorting` | Hook | `packages/ui/src/smart-table/index.ts` |
 | `useTableSorting` | Hook | `packages/ui/src/smart-table/sorting.ts` |
+| `useUnsavedCloseGuard` | Hook | `packages/ui/src/overlays/use-unsaved-close-guard.ts` |
+| `useUnsavedRouteExitGuard` | Hook | `packages/ui/src/overlays/use-unsaved-route-exit-guard.ts` |
 | `ActionHandlers` | Type | `packages/ui/src/smart-table/types.ts` |
+| `ActionLabels` | Type | `packages/ui/src/smart-table/types.ts` |
 | `ActionType` | Type | `packages/ui/src/smart-table/types.ts` |
 | `ChipSize` | Type | `packages/ui/src/primitives/chip-utils.ts` |
 | `CollectionEmptyState` | Type | `packages/ui/src/empty-state/collection-empty-state.ts` |
 | `Column` | Type | `packages/ui/src/smart-table/types.ts` |
 | `ColumnAlign` | Type | `packages/ui/src/smart-table/types.ts` |
+| `ConfirmCloseWhenDirty` | Type | `packages/ui/src/overlays/unsaved-changes.ts` |
 | `CustomTableToolbarFilter` | Type | `packages/ui/src/table-toolbar/table-toolbar.tsx` |
+| `DateDisplayFormatOptions` | Type | `packages/ui/src/utils/date-display.ts` |
+| `DateDisplayLabels` | Type | `packages/ui/src/utils/date-display.ts` |
 | `DateDisplayValue` | Type | `packages/ui/src/utils/date-display.ts` |
 | `DisplayDateProps` | Type | `packages/ui/src/primitives/display-date.tsx` |
 | `DropdownMenuCheckboxItem` | Type | `packages/ui/src/primitives/dropdown-menu.tsx` |
@@ -432,6 +499,10 @@ Helpers in this package:
 | `InitialEmptyState` | Type | `packages/ui/src/empty-state/initial-empty-state.tsx` |
 | `InitialEmptyStateProps` | Type | `packages/ui/src/empty-state/initial-empty-state.tsx` |
 | `Input` | Type | `packages/ui/src/primitives/input.tsx` |
+| `KitLocale` | Type | `packages/ui/src/locale/kit-locale.tsx` |
+| `KitLocaleProviderProps` | Type | `packages/ui/src/locale/kit-locale.tsx` |
+| `KitTextOverrides` | Type | `packages/ui/src/locale/kit-texts-core.ts` |
+| `KitTexts` | Type | `packages/ui/src/locale/kit-texts-core.ts` |
 | `NoResultsState` | Type | `packages/ui/src/empty-state/index.ts` |
 | `NoResultsState` | Type | `packages/ui/src/empty-state/no-results-state.tsx` |
 | `NoResultsStateProps` | Type | `packages/ui/src/empty-state/no-results-state.tsx` |
@@ -444,6 +515,8 @@ Helpers in this package:
 | `ResolveCollectionEmptyStateOptions` | Type | `packages/ui/src/empty-state/collection-empty-state.ts` |
 | `ResolveErrorPageContentOptions` | Type | `packages/ui/src/error-page/error-page-content.ts` |
 | `ResponsiveSheetClassNames` | Type | `packages/ui/src/overlays/responsive-sheet.tsx` |
+| `ResponsiveSheetLabels` | Type | `packages/ui/src/overlays/responsive-sheet.labels.ts` |
+| `ResponsiveSheetLabelsInput` | Type | `packages/ui/src/overlays/responsive-sheet.labels.ts` |
 | `ResponsiveSheetProps` | Type | `packages/ui/src/overlays/responsive-sheet.tsx` |
 | `SaasErrorPageClassNames` | Type | `packages/ui/src/error-page/saas-error-page.tsx` |
 | `SaasErrorPageProps` | Type | `packages/ui/src/error-page/saas-error-page.tsx` |
@@ -463,10 +536,20 @@ Helpers in this package:
 | `SortDirection` | Type | `packages/ui/src/smart-table/types.ts` |
 | `SortState` | Type | `packages/ui/src/smart-table/types.ts` |
 | `SortValue` | Type | `packages/ui/src/smart-table/types.ts` |
+| `TableToolbarControlTexts` | Type | `packages/ui/src/table-toolbar/table-toolbar.labels.ts` |
+| `TableToolbarLabels` | Type | `packages/ui/src/table-toolbar/table-toolbar.labels.ts` |
+| `TableToolbarLabelsInput` | Type | `packages/ui/src/table-toolbar/table-toolbar.labels.ts` |
 | `TableToolbarProps` | Type | `packages/ui/src/table-toolbar/table-toolbar.tsx` |
+| `UnsavedChangesDialogCopy` | Type | `packages/ui/src/overlays/unsaved-changes.ts` |
+| `UnsavedChangesDialogProps` | Type | `packages/ui/src/overlays/unsaved-changes-dialog.tsx` |
+| `UnsavedChangesGuard` | Type | `packages/ui/src/overlays/unsaved-changes.ts` |
+| `UnsavedCloseGuardController` | Type | `packages/ui/src/overlays/use-unsaved-close-guard.ts` |
+| `UnsavedRouteExitGuard` | Type | `packages/ui/src/overlays/use-unsaved-route-exit-guard.ts` |
 | `UserPickerCopy` | Type | `packages/ui/src/primitives/user-picker-utils.ts` |
 | `UserPickerOption` | Type | `packages/ui/src/primitives/user-picker-utils.ts` |
 | `UserPickerProps` | Type | `packages/ui/src/primitives/user-picker.tsx` |
+| `UseUnsavedCloseGuardOptions` | Type | `packages/ui/src/overlays/use-unsaved-close-guard.ts` |
+| `UseUnsavedRouteExitGuardOptions` | Type | `packages/ui/src/overlays/use-unsaved-route-exit-guard.ts` |
 
 
 ## Consumer Responsibilities

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cn } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 import type { AuthLayoutBranding } from "../types";
 

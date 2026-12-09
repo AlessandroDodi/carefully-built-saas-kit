@@ -2,7 +2,7 @@
 
 import { Map } from "lucide-react";
 
-import { cn } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 import { MAP_THEME_OPTIONS, type MapTheme, type MapThemeOption } from "./map-theme";
 

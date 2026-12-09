@@ -3,7 +3,7 @@
 import { Sparkles } from 'lucide-react';
 import * as React from 'react';
 
-import { cn } from '@carefully-built/ui';
+import { cn } from '@carefully-built/ui/utils';
 
 export interface AIActionButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   readonly compact?: boolean;

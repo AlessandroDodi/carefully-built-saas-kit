@@ -2,7 +2,8 @@
 
 import { useTransition } from "react";
 
-import { Button, cn, useKitTexts } from "@carefully-built/ui";
+import { Button, useKitTexts } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 import { socialLoginTexts } from "../locale/auth-texts";
 

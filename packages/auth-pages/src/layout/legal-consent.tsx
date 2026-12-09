@@ -1,6 +1,7 @@
 "use client";
 
-import { cn, useKitTexts } from "@carefully-built/ui";
+import { useKitTexts } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 import { legalConsentTexts } from "../locale/auth-texts";
 

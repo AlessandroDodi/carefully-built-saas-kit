@@ -13,7 +13,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
 import { FormFieldLabel } from '@carefully-built/forms';
-import { Button, cn } from '@carefully-built/ui';
+import { Button } from '@carefully-built/ui';
+import { cn } from '@carefully-built/ui/utils';
 import { AIActionButton } from './ai-action-button';
 import {
   getPlainTextFromRichText,

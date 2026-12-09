@@ -3,7 +3,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { cn } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 import { WidgetEmptyState } from "./widget-empty-state";
 import type { WidgetEmptyStateConfig } from "./widget-empty-state";

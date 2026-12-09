@@ -2,7 +2,8 @@
 
 import { LaptopMinimal, Moon, SunMedium, type LucideIcon } from "lucide-react";
 
-import { cn, defineKitTexts, useKitTexts } from "@carefully-built/ui";
+import { useKitTexts } from "@carefully-built/ui";
+import { cn, defineKitTexts } from "@carefully-built/ui/utils";
 
 export const THEME_VALUES = ["light", "dark", "system"] as const;
 

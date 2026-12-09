@@ -1,6 +1,6 @@
 {
   "name": "@carefully-built/auth-pages",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Reusable SaaS auth pages, layouts, legal consent, and form presentation for Carefully Built apps.",
   "type": "module",
   "license": "MIT",
@@ -81,7 +81,7 @@
   },
   "peerDependencies": {
     "@carefully-built/forms": ">=0.1.11",
-    "@carefully-built/ui": ">=0.1.24",
+    "@carefully-built/ui": ">=0.1.32",
     "@hookform/resolvers": ">=5.0.0",
     "react": ">=18.2.0 || >=19.0.0",
     "react-dom": ">=18.2.0 || >=19.0.0",

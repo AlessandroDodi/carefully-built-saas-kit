@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 export interface ProgressMetricCardProps {
   readonly label: string;

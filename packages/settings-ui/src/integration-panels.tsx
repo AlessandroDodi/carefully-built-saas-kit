@@ -3,7 +3,8 @@
 import { Mail, RefreshCw } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Button, Label, cn } from "@carefully-built/ui";
+import { Button, Label } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 import { SettingsPanel } from "./settings-details";
 

@@ -1,4 +1,4 @@
-import { cn } from '@carefully-built/ui';
+import { cn } from '@carefully-built/ui/utils';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 
 export interface DeltaBadgeProps {

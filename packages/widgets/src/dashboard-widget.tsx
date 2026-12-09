@@ -3,7 +3,8 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Skeleton, cn } from "@carefully-built/ui";
+import { Skeleton } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 import { EntityInfoWidget } from "./entity-info-widget";
 import type { WidgetEmptyStateConfig } from "./widget-empty-state";

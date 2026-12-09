@@ -1,4 +1,4 @@
-import { cn } from '@carefully-built/ui';
+import { cn } from '@carefully-built/ui/utils';
 
 import { AssociationPickerCreateSheet } from './AssociationPickerCreateSheet';
 import { AssociationPickerPopover } from './AssociationPickerPopover';

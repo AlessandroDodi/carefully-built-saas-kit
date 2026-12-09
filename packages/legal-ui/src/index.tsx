@@ -2,7 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 
 import type { ReactNode } from 'react';
 
-import { cn } from '@carefully-built/ui';
+import { cn } from '@carefully-built/ui/utils';
 
 export { privacyPolicyText, termsAndConditionsText } from './legal-texts';
 

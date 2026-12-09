@@ -1,7 +1,7 @@
 import { ChevronDown, X } from 'lucide-react';
 
 import { Chip } from '@carefully-built/ui';
-import { cn } from '@carefully-built/ui';
+import { cn } from '@carefully-built/ui/utils';
 
 import { getAssociationTypeChipMeta } from './associationTypeMeta';
 import type { AssociationPickerOption } from './types';
