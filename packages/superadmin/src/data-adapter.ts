@@ -48,9 +48,51 @@ interface WorkosRole {
   readonly slug: string;
 }
 
+interface WorkosListPageArgs {
+  limit: number;
+  order: 'desc';
+  after?: string;
+}
+
+interface WorkosListPage<T> {
+  readonly data: T[];
+  readonly listMetadata?: { readonly after?: string | null };
+}
+
+const WORKOS_PAGE_SIZE = 100;
+const WORKOS_MAX_PAGES = 1000;
+
+/**
+ * Every row of a WorkOS list, walking the `after` cursor. One page is not enough (WorkOS caps it
+ * at 100), the SDK's `autoPagination()` returns only the first page when given a `limit`, and
+ * `GET /organizations` without an explicit `order` leaves `after` empty: so an explicit
+ * `order: 'desc'` and an explicit cursor, or the 101st organisation silently disappears.
+ */
+async function listAllWorkosPages<T>(
+  fetchPage: (args: WorkosListPageArgs) => Promise<WorkosListPage<T>>,
+): Promise<T[]> {
+  const rows: T[] = [];
+  let after: string | undefined;
+
+  for (let pageIndex = 0; pageIndex < WORKOS_MAX_PAGES; pageIndex += 1) {
+    const page = await fetchPage({
+      limit: WORKOS_PAGE_SIZE,
+      order: 'desc',
+      ...(after ? { after } : {}),
+    });
+    rows.push(...page.data);
+
+    const next = page.listMetadata?.after ?? undefined;
+    if (!next || next === after) return rows;
+    after = next;
+  }
+
+  return rows;
+}
+
 interface SuperAdminWorkosClient {
   readonly organizations: {
-    listOrganizations: (args: { limit: number }) => Promise<{ data: WorkosOrganization[] }>;
+    listOrganizations: (args: WorkosListPageArgs) => Promise<WorkosListPage<WorkosOrganization>>;
     listOrganizationFeatureFlags: (args: {
       organizationId: string;
       limit: number;
@@ -58,11 +100,10 @@ interface SuperAdminWorkosClient {
     listOrganizationRoles: (args: { organizationId: string }) => Promise<{ data: WorkosRole[] }>;
   };
   readonly userManagement: {
-    listUsers: (args: { limit: number }) => Promise<{ data: WorkosUser[] }>;
-    listOrganizationMemberships: (args: {
-      organizationId: string;
-      limit: number;
-    }) => Promise<{ data: WorkosOrganizationMembership[] }>;
+    listUsers: (args: WorkosListPageArgs) => Promise<WorkosListPage<WorkosUser>>;
+    listOrganizationMemberships: (
+      args: WorkosListPageArgs & { organizationId: string },
+    ) => Promise<WorkosListPage<WorkosOrganizationMembership>>;
     getUser: (userId: string) => Promise<WorkosUser>;
   };
 }
@@ -209,12 +250,11 @@ export function createSuperAdminDataLoader({
   errorMessage = 'Unable to load WorkOS data right now.',
 }: CreateSuperAdminDataLoaderOptions): () => Promise<SuperAdminData> {
   async function listOrganizationUsers(organizationId: string): Promise<SuperAdminUser[]> {
-    const memberships = await workos.userManagement.listOrganizationMemberships({
-      organizationId,
-      limit: 100,
-    });
+    const memberships = await listAllWorkosPages((page) =>
+      workos.userManagement.listOrganizationMemberships({ ...page, organizationId }),
+    );
 
-    const activeMemberships = memberships.data.filter((membership) => membership.status === 'active');
+    const activeMemberships = memberships.filter((membership) => membership.status === 'active');
 
     return await Promise.all(
       activeMemberships.map(async (membership) => {
@@ -262,13 +302,13 @@ export function createSuperAdminDataLoader({
 
   return async function getSuperAdminData(): Promise<SuperAdminData> {
     try {
-      const [organizationsResult, usersResult] = await Promise.all([
-        workos.organizations.listOrganizations({ limit: 50 }),
-        workos.userManagement.listUsers({ limit: 100 }),
+      const [organizations, users] = await Promise.all([
+        listAllWorkosPages((page) => workos.organizations.listOrganizations(page)),
+        listAllWorkosPages((page) => workos.userManagement.listUsers(page)),
       ]);
 
       const organizationDetails: SuperAdminOrganizationDetails[] = await Promise.all(
-        organizationsResult.data.map(async (organization) => ({
+        organizations.map(async (organization) => ({
           featureFlags: await listOrganizationFeatureFlags(organization.id).catch(
             () => [] as SuperAdminFeatureFlag[],
           ),
@@ -282,7 +322,7 @@ export function createSuperAdminDataLoader({
         })),
       );
 
-      const applications = organizationsResult.data.map((organization, index) => {
+      const applications = organizations.map((organization, index) => {
         const plan = normalizePlan(
           getMetadataValue(organization.metadata, ['plan', 'subscriptionPlan', 'tier']),
         );
@@ -309,7 +349,7 @@ export function createSuperAdminDataLoader({
         };
       });
 
-      const users = usersResult.data.map((user) => ({
+      const superAdminUsers = users.map((user) => ({
         id: user.id,
         name: formatUserName(user),
         email: user.email,
@@ -318,7 +358,7 @@ export function createSuperAdminDataLoader({
         createdAt: user.createdAt,
       }));
 
-      return { applications, users };
+      return { applications, users: superAdminUsers };
     } catch (error) {
       console.error('Unable to load super-admin data:', error);
       return {

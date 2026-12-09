@@ -1,6 +1,7 @@
 'use client';
 
-import { SearchableSelect, defineKitTexts, useKitTexts } from '@carefully-built/ui';
+import { SearchableSelect, useKitTexts } from '@carefully-built/ui';
+import { defineKitTexts } from '@carefully-built/ui/utils';
 import { CalendarRange } from 'lucide-react';
 
 export const PERIOD_PRESETS = ['today', '7d', '30d', '90d', 'month', 'year'] as const;

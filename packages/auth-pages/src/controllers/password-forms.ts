@@ -5,7 +5,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { resolveKitTexts, useKitTexts } from "@carefully-built/ui";
+import { useKitTexts } from "@carefully-built/ui";
+import { resolveKitTexts } from "@carefully-built/ui/utils";
 
 import { authMessageTexts } from "../locale/auth-texts";
 

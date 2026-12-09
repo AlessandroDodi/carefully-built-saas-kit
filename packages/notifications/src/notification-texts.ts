@@ -1,4 +1,4 @@
-import { defineKitTexts } from "@carefully-built/ui";
+import { defineKitTexts } from "@carefully-built/ui/utils";
 
 import type { NotificationLocaleConfig } from "./types";
 

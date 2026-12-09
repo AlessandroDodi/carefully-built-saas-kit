@@ -36,8 +36,8 @@ import {
   SelectValue,
   Switch,
   TooltipProvider,
-  cn,
 } from '@carefully-built/ui';
+import { cn } from '@carefully-built/ui/utils';
 import {
   AppNavigationShell,
   DashboardPageLayout,

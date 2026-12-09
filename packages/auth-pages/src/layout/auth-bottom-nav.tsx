@@ -1,4 +1,4 @@
-import { cn } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 interface AuthBottomNavProps {
   readonly text: string;

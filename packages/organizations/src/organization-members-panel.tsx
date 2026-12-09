@@ -9,7 +9,6 @@ import {
   AvatarImage,
   Button,
   Chip,
-  cn,
   Select,
   SelectContent,
   SelectItem,
@@ -22,6 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 import {
   DEFAULT_ROLE_OPTIONS,

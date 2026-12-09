@@ -1,4 +1,5 @@
-import { resolveKitTexts, type KitLocale } from '@carefully-built/ui';
+import { type KitLocale } from '@carefully-built/ui';
+import { resolveKitTexts } from '@carefully-built/ui/utils';
 
 import { organizationLogoTexts } from './workos-texts';
 

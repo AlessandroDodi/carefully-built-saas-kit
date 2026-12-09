@@ -1,6 +1,7 @@
 'use client';
 
-import { Button, ResponsiveSheet, defineKitTexts, useKitTexts } from '@carefully-built/ui';
+import { Button, ResponsiveSheet, useKitTexts } from '@carefully-built/ui';
+import { defineKitTexts } from '@carefully-built/ui/utils';
 import { Pencil } from 'lucide-react';
 import { useState } from 'react';
 

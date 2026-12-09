@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
-import { Skeleton, cn } from "@carefully-built/ui";
+import { Skeleton } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 export interface SettingsDetailItem {
   readonly label: ReactNode;

@@ -3,7 +3,8 @@
 import type { ReactElement } from "react";
 import { CreditCard, Users } from "lucide-react";
 
-import { Button, Card, CardContent, CardHeader, CardTitle, cn } from "@carefully-built/ui";
+import { Button, Card, CardContent, CardHeader, CardTitle } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 import { isSeatMetered, seatsRemaining, type SeatPlan } from "./types";
 

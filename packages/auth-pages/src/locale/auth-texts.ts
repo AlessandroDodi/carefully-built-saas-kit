@@ -1,4 +1,4 @@
-import { defineKitTexts } from "@carefully-built/ui";
+import { defineKitTexts } from "@carefully-built/ui/utils";
 
 /**
  * Default copy of the auth pages, per kit locale (set by the host with

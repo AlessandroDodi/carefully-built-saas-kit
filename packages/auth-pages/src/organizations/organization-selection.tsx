@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 
-import { Button, cn, useKitTexts } from "@carefully-built/ui";
+import { Button, useKitTexts } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 import { organizationSelectorTexts, organizationSelectionPageTexts } from "../locale/auth-texts";
 
 export interface OrganizationSelectorItem {

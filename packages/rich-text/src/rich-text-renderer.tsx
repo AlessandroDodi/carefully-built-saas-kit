@@ -3,7 +3,7 @@ import { Fragment } from 'react';
 import type { JSONContent } from '@tiptap/react';
 import type React from 'react';
 
-import { cn } from '@carefully-built/ui';
+import { cn } from '@carefully-built/ui/utils';
 import { parseRichTextContent } from './rich-text-utils';
 
 export interface RichTextRendererProps {

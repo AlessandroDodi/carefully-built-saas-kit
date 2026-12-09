@@ -1,4 +1,4 @@
-import { cn } from '@carefully-built/ui';
+import { cn } from '@carefully-built/ui/utils';
 import { type SuperAdminPlan, type SuperAdminStatus } from './types';
 import { getOrganizationInitials } from './logo';
 

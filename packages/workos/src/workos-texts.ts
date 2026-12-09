@@ -1,4 +1,4 @@
-import { defineKitTexts } from '@carefully-built/ui';
+import { defineKitTexts } from '@carefully-built/ui/utils';
 
 /**
  * Default copy of the organization components, one entry per kit locale.

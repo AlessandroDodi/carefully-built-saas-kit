@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 export const SHAPE_PREVIEW_VALUES = ["squared", "semi-rounded", "rounded"] as const;
 

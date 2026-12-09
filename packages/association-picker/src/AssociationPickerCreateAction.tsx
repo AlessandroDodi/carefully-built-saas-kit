@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-react';
 
 import { Button } from '@carefully-built/ui';
-import { cn } from '@carefully-built/ui';
+import { cn } from '@carefully-built/ui/utils';
 
 import { getAssociationTypeChipMeta, type AssociationEntityType } from './associationTypeMeta';
 import { getAssociationEntityTypeLabel } from './associationPicker.options';

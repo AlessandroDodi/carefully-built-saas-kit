@@ -3,7 +3,8 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Button, cn } from "@carefully-built/ui";
+import { Button } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 
 export interface WidgetEmptyStateAction {
   readonly label: string;

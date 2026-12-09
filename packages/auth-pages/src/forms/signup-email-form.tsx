@@ -5,7 +5,8 @@ import { FormProvider } from "react-hook-form";
 import type { FieldValues, Path } from "react-hook-form";
 
 import { CustomInputField, CustomPasswordField } from "@carefully-built/forms";
-import { Button, cn, useKitTexts } from "@carefully-built/ui";
+import { Button, useKitTexts } from "@carefully-built/ui";
+import { cn } from "@carefully-built/ui/utils";
 import { signupEmailFormTexts } from "../locale/auth-texts";
 
 import type { AuthFormState } from "../types";
